@@ -28,7 +28,7 @@ class Apache implements IWebServer
 
     public function stop(): true
     {
-        return $this->os->runCommand('sudo systemctl stop apache2');
+        return $this->os->stopService('apache2');
     }
 
     public function restart(): true
@@ -43,7 +43,7 @@ class Apache implements IWebServer
 
     public function status(): string
     {
-        return $this->os->runCommand('sudo systemctl status apache2')->output();
+        return $this->os->runCommandOutput('sudo systemctl status apache2');
     }
 
     public function isRunning(): bool

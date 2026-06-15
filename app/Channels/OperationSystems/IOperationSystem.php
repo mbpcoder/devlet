@@ -14,4 +14,5 @@ interface IOperationSystem
 
     public function isRunningService(string $name): bool;
 
+    public function stopService(string $name): true;
 }

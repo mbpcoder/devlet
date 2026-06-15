@@ -98,6 +98,11 @@ class Linux implements IOperationSystem
         return in_array($status, $validStates, true);
     }
 
+    public function stopService(string $name): true
+    {
+        return $this->runServiceCommand('stop', $name);
+    }
+
     private function runServiceCommand(string $action, string $name): true
     {
         $command = $this->isSystemdUsable()

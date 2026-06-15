@@ -12,6 +12,11 @@ class Host extends Model
         'php_version',
         'domain',
         'document_root',
-        'web_server'
+        'web_server',
+        'ssl',
+    ];
+
+    protected $casts = [
+        'ssl' => 'boolean',
     ];
 }
