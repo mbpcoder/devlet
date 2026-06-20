@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Host extends Model
 {
@@ -13,10 +14,21 @@ class Host extends Model
         'domain',
         'document_root',
         'web_server',
+        'framework',
+        'active',
         'ssl',
+        'ssl_enabled',
+        'notes',
     ];
 
     protected $casts = [
-        'ssl' => 'boolean',
+        'active'      => 'boolean',
+        'ssl'         => 'boolean',
+        'ssl_enabled' => 'boolean',
     ];
+
+    public function certificate(): HasOne
+    {
+        return $this->hasOne(Certificate::class);
+    }
 }

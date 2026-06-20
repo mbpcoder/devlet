@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Process;
 
 class InstalledPhpVersionsWidget extends Widget
 {
-    protected static string $view = 'filament.widgets.installed-php-versions';
+    protected string $view = 'filament.widgets.installed-php-versions';
 
     protected int | string | array $columnSpan = 'full';
 

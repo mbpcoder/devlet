@@ -8,15 +8,15 @@ use Filament\Pages\Page;
 
 class WebServerControl extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog-6-tooth';
 
     protected static ?string $navigationLabel = 'Web Server';
 
-    protected static ?string $navigationGroup = 'Infrastructure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Infrastructure';
 
     protected static ?int $navigationSort = 3;
 
-    protected static string $view = 'filament.pages.web-server-control';
+    protected string $view = 'filament.pages.web-server-control';
 
     public bool $isRunning = false;
 

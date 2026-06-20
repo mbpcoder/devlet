@@ -7,7 +7,7 @@ use Filament\Widgets\Widget;
 
 class RunningServicesWidget extends Widget
 {
-    protected static string $view = 'filament.widgets.running-services';
+    protected string $view = 'filament.widgets.running-services';
 
     protected static ?string $pollingInterval = '10s';
 

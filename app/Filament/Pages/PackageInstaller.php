@@ -8,15 +8,15 @@ use Filament\Pages\Page;
 
 class PackageInstaller extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-cube';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
     protected static ?string $navigationLabel = 'Package Installer';
 
-    protected static ?string $navigationGroup = 'Infrastructure';
+    protected static string|\UnitEnum|null $navigationGroup = 'Infrastructure';
 
     protected static ?int $navigationSort = 2;
 
-    protected static string $view = 'filament.pages.package-installer';
+    protected string $view = 'filament.pages.package-installer';
 
     public array $selectedPackages = [];
 
