@@ -2,8 +2,9 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Widgets\HostsOverviewWidget;
-use App\Filament\Widgets\ServicesStatusWidget;
+use App\Filament\Widgets\InstalledPhpVersionsWidget;
+use App\Filament\Widgets\RunningServicesWidget;
+use App\Filament\Widgets\SystemStatusWidget;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -33,10 +34,10 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('DevLet')
             ->colors([
                 'primary' => Color::Violet,
-                'info' => Color::Blue,
+                'info'    => Color::Blue,
                 'success' => Color::Emerald,
                 'warning' => Color::Amber,
-                'danger' => Color::Rose,
+                'danger'  => Color::Rose,
             ])
             ->navigationGroups([
                 NavigationGroup::make()
@@ -58,8 +59,9 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                ServicesStatusWidget::class,
-                HostsOverviewWidget::class,
+                SystemStatusWidget::class,
+                RunningServicesWidget::class,
+                InstalledPhpVersionsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

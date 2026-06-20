@@ -16,12 +16,14 @@ class Host extends Model
         'web_server',
         'framework',
         'active',
+        'ssl',
         'ssl_enabled',
         'notes',
     ];
 
     protected $casts = [
-        'active' => 'boolean',
+        'active'      => 'boolean',
+        'ssl'         => 'boolean',
         'ssl_enabled' => 'boolean',
     ];
 

@@ -68,4 +68,26 @@ return [
             'setenvif',
         ],
     ],
+
+    'packages' => [
+        'php_versions' => ['5.6', '7.4', '8.1', '8.2', '8.4'],
+
+        'linux' => [
+            'databases' => ['mysql-server', 'mariadb-server'],
+            'cache'     => ['redis-server'],
+            'webserver' => ['apache2', 'nginx'],
+        ],
+
+        'mac' => [
+            'databases' => ['mysql', 'mariadb'],
+            'cache'     => ['redis'],
+            'webserver' => ['httpd', 'nginx'],
+        ],
+
+        'windows' => [
+            'databases' => ['Oracle.MySQL', 'MariaDB.Server'],
+            'cache'     => ['Redis.Redis'],
+            'webserver' => ['Apache.ApacheLounge', 'Nginx.Nginx'],
+        ],
+    ],
 ];
